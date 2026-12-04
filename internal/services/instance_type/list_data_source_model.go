@@ -79,6 +79,7 @@ func (m *InstanceTypesDataSourceModel) toListParams(_ context.Context) (params i
 
 type InstanceTypesItemsDataSourceModel struct {
 	ID                   types.String      `tfsdk:"id" json:"name,computed"`
+	Available            types.Bool        `tfsdk:"available" json:"available,computed"`
 	Chipset              types.String      `tfsdk:"chipset" json:"chipset,computed"`
 	CreatedAt            timetypes.RFC3339 `tfsdk:"created_at" json:"created_at,computed" format:"date-time"`
 	Family               types.String      `tfsdk:"family" json:"family,computed"`
