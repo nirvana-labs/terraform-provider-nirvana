@@ -84,6 +84,10 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 						"id": schema.StringAttribute{
 							Computed: true,
 						},
+						"available": schema.BoolAttribute{
+							Description: "Whether the region has room right now for a VM or NKS node of this Instance Type.\nCapacity changes as resources are created and deleted, so this is a hint: a\ncreate can still be refused for lack of resources.",
+							Computed:    true,
+						},
 						"chipset": schema.StringAttribute{
 							Computed: true,
 						},

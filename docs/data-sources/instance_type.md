@@ -29,6 +29,9 @@ data "nirvana_instance_type" "example_instance_type" {
 
 ### Read-Only
 
+- `available` (Boolean) Whether the region has room right now for a VM or NKS node of this Instance Type.
+Capacity changes as resources are created and deleted, so this is a hint: a
+create can still be refused for lack of resources.
 - `chipset` (String)
 - `created_at` (String) When the Instance Type was created.
 - `family` (String)

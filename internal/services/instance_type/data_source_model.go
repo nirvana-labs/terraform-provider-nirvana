@@ -10,6 +10,7 @@ import (
 type InstanceTypeDataSourceModel struct {
 	Name                 types.String      `tfsdk:"name" path:"name,required"`
 	Region               types.String      `tfsdk:"region" path:"region,required"`
+	Available            types.Bool        `tfsdk:"available" json:"available,computed"`
 	Chipset              types.String      `tfsdk:"chipset" json:"chipset,computed"`
 	CreatedAt            timetypes.RFC3339 `tfsdk:"created_at" json:"created_at,computed" format:"date-time"`
 	Family               types.String      `tfsdk:"family" json:"family,computed"`
