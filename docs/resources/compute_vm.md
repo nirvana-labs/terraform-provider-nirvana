@@ -17,11 +17,11 @@ resource "nirvana_compute_vm" "example_compute_vm" {
   boot_volume = {
     size = 100
     type = "abs"
+    source_snapshot_id = "123e4567-e89b-12d3-a456-426614174000"
     tags = ["production", "ethereum"]
   }
   instance_type = "n1-standard-8"
   name = "my-vm"
-  os_image_name = "ubuntu-noble-2026-05-18"
   project_id = "123e4567-e89b-12d3-a456-426614174000"
   public_ip_enabled = true
   region = "us-sva-2"
@@ -35,6 +35,7 @@ resource "nirvana_compute_vm" "example_compute_vm" {
     type = "abs"
     tags = ["production", "ethereum"]
   }]
+  os_image_name = "ubuntu-noble-2026-05-18"
   tags = ["production", "ethereum"]
 }
 ```
@@ -47,7 +48,6 @@ resource "nirvana_compute_vm" "example_compute_vm" {
 - `boot_volume` (Attributes) Boot volume for the VM. (see [below for nested schema](#nestedatt--boot_volume))
 - `instance_type` (String) Instance type name.
 - `name` (String) Name of the VM.
-- `os_image_name` (String) Name of the OS Image to use for the VM.
 - `project_id` (String) Project ID to create the VM in.
 - `public_ip_enabled` (Boolean) Whether to enable public IP for the VM.
 - `region` (String) Region the resource is in.
@@ -58,6 +58,7 @@ Available values: "us-sva-2", "us-wdc-1".
 ### Optional
 
 - `data_volumes` (Attributes List) Data volumes for the VM. (see [below for nested schema](#nestedatt--data_volumes))
+- `os_image_name` (String) Name of the OS Image to use for the VM. Required unless boot_volume.source_snapshot_id is set.
 - `tags` (List of String) Tags to attach to the VM.
 
 ### Read-Only
@@ -87,6 +88,9 @@ Available values: "abs".
 
 Optional:
 
+- `source_snapshot_id` (String) ID of a ready snapshot in the VM's region to restore the boot volume from, instead of
+the OS image. Omit os_image_name when it is set. The size must be at least the
+snapshot's size.
 - `tags` (List of String) Tags to attach to the Volume.
 
 

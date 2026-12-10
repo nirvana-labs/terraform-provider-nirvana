@@ -11,12 +11,12 @@ import (
 
 type ComputeVMModel struct {
 	ID              types.String                                         `tfsdk:"id" json:"id,computed"`
-	OSImageName     types.String                                         `tfsdk:"os_image_name" json:"os_image_name,required,no_refresh"`
 	ProjectID       types.String                                         `tfsdk:"project_id" json:"project_id,required"`
 	Region          types.String                                         `tfsdk:"region" json:"region,required"`
 	SubnetID        types.String                                         `tfsdk:"subnet_id" json:"subnet_id,required"`
 	BootVolume      *ComputeVMBootVolumeModel                            `tfsdk:"boot_volume" json:"boot_volume,required,no_refresh"`
 	SSHKey          *ComputeVMSSHKeyModel                                `tfsdk:"ssh_key" json:"ssh_key,required,no_refresh"`
+	OSImageName     types.String                                         `tfsdk:"os_image_name" json:"os_image_name,optional,no_refresh"`
 	DataVolumes     *[]*ComputeVMDataVolumesModel                        `tfsdk:"data_volumes" json:"data_volumes,optional,no_refresh"`
 	InstanceType    types.String                                         `tfsdk:"instance_type" json:"instance_type,required"`
 	Name            types.String                                         `tfsdk:"name" json:"name,required"`
@@ -44,9 +44,10 @@ func (m ComputeVMModel) MarshalJSONForUpdate(state ComputeVMModel) (data []byte,
 }
 
 type ComputeVMBootVolumeModel struct {
-	Size types.Int64     `tfsdk:"size" json:"size,required"`
-	Type types.String    `tfsdk:"type" json:"type,required"`
-	Tags *[]types.String `tfsdk:"tags" json:"tags,optional"`
+	Size             types.Int64     `tfsdk:"size" json:"size,required"`
+	Type             types.String    `tfsdk:"type" json:"type,required"`
+	SourceSnapshotID types.String    `tfsdk:"source_snapshot_id" json:"source_snapshot_id,optional"`
+	Tags             *[]types.String `tfsdk:"tags" json:"tags,optional"`
 }
 
 type ComputeVMSSHKeyModel struct {

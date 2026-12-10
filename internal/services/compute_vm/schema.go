@@ -29,11 +29,6 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Computed:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()},
 			},
-			"os_image_name": schema.StringAttribute{
-				Description:   "Name of the OS Image to use for the VM.",
-				Required:      true,
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-			},
 			"project_id": schema.StringAttribute{
 				Description:   "Project ID to create the VM in.",
 				Required:      true,
@@ -67,6 +62,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 							stringvalidator.OneOfCaseInsensitive("abs"),
 						},
 					},
+					"source_snapshot_id": schema.StringAttribute{
+						Description: "ID of a ready snapshot in the VM's region to restore the boot volume from, instead of\nthe OS image. Omit os_image_name when it is set. The size must be at least the\nsnapshot's size.",
+						Optional:    true,
+					},
 					"tags": schema.ListAttribute{
 						Description: "Tags to attach to the Volume.",
 						Optional:    true,
@@ -85,6 +84,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 					},
 				},
 				PlanModifiers: []planmodifier.Object{objectplanmodifier.RequiresReplace()},
+			},
+			"os_image_name": schema.StringAttribute{
+				Description:   "Name of the OS Image to use for the VM. Required unless boot_volume.source_snapshot_id is set.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"data_volumes": schema.ListNestedAttribute{
 				Description: "Data volumes for the VM.",

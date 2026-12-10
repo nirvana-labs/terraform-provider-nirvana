@@ -35,11 +35,11 @@ resource "nirvana_compute_vm" "example_compute_vm" {
   boot_volume = {
     size = 100
     type = "abs"
+    source_snapshot_id = "123e4567-e89b-12d3-a456-426614174000"
     tags = ["production", "ethereum"]
   }
   instance_type = "n1-standard-2"
   name = "my-vm"
-  os_image_name = "ubuntu-noble-2025-10-01"
   project_id = "123e4567-e89b-12d3-a456-426614174000"
   public_ip_enabled = true
   region = "us-sva-2"
@@ -53,6 +53,7 @@ resource "nirvana_compute_vm" "example_compute_vm" {
     type = "abs"
     tags = ["production", "ethereum"]
   }]
+  os_image_name = "ubuntu-noble-2025-10-01"
   tags = ["production", "ethereum"]
 }
 ```
