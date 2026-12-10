@@ -46,6 +46,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				},
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
+			"source_snapshot_id": schema.StringAttribute{
+				Description:   "ID of a ready snapshot in the same region. Omit vm_id when restoring a snapshot.\nThe requested size must be at least the snapshot's size.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
 			"vm_id": schema.StringAttribute{
 				Description:   "ID of the VM the Volume is attached to.",
 				Optional:      true,
