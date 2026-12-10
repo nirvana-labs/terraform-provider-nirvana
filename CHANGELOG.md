@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.52.50](https://github.com/nirvana-labs/terraform-provider-nirvana/compare/v1.52.49...v1.52.50) (2026-12-10)
+
+
+### Chores
+
+* **release:** update SDK ([#413](https://github.com/nirvana-labs/terraform-provider-nirvana/issues/413)) ([3a94e10](https://github.com/nirvana-labs/terraform-provider-nirvana/commit/3a94e1052c64e54f7009724976c9e12468e9d1f8))
+
 ## [1.52.49](https://github.com/nirvana-labs/terraform-provider-nirvana/compare/v1.52.48...v1.52.49) (2026-12-07)
 
 
